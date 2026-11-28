@@ -389,58 +389,109 @@ def activity(data):
     )
 
 
-# ---- 4 · repo cards (warm cream paper + hairline ring) ----------------------
-REPO_W, REPO_H = 880 / 3 - 8, 176
-REPOS = [
-    (
-        "Smart-Apply",
-        "Voice AI interview simulator and ATS resume tailoring web platform.",
-        "TypeScript",
-        ORANGE,
-    ),
-    (
-        "GLOOM",
-        "Desktop continuity & Dynamic Island for Windows and Android in Rust & Win32.",
-        "Rust",
-        LABEL,
-    ),
-    (
-        "VISION",
-        "Cross-platform multimodal workspace with unified voice, web, and CLI interfaces.",
-        "Python",
-        INK,
-    ),
+# ---- 4 · repo cards (warm cream paper + hairline ring, 2x2 grid at 50%) -----
+REPO_W, REPO_H = (W - GAP) / 2, 186
+
+PROJECTS = [
+    {
+        "id": "Harmonix",
+        "repo": "Harmonix-Releases",
+        "title": "Harmonix",
+        "tagline": "High-Definition Audio Streaming Engine",
+        "badge": "< 4.2ms DSP",
+        "desc": "Native Android client in Jetpack Compose on a Rust & C++ audio decoding core with synchronized lyrics.",
+        "tech": "Kotlin · Rust · C++ · NDK",
+        "color": ORANGE,
+        "url": "https://github.com/NandiVardhan2007/Harmonix-Releases",
+    },
+    {
+        "id": "GLOOM",
+        "repo": "GLOOM",
+        "title": "GLOOM",
+        "tagline": "Desktop Continuity & Dynamic Island",
+        "badge": "60–144 FPS",
+        "desc": "Low-level Win32 window composition, macOS Genie minimize physics, and Android companion WebSocket bridge.",
+        "tech": "Rust · Tauri · Win32",
+        "color": LABEL,
+        "url": "https://github.com/NandiVardhan2007/GLOOM",
+    },
+    {
+        "id": "Smart-Apply",
+        "repo": "Smart-Apply",
+        "title": "Smart-Apply",
+        "tagline": "AI Interviewer & ATS Resume Tailoring",
+        "badge": "Live Web App",
+        "desc": "Real-time voice streaming interview agent with in-browser sandboxed coding environment.",
+        "tech": "TypeScript · React · Node.js",
+        "color": ORANGE_HOT,
+        "url": "https://github.com/NandiVardhan2007/Smart-Apply",
+    },
+    {
+        "id": "Tokito",
+        "repo": "Tokito",
+        "title": "Tokito",
+        "tagline": "On-Device Endpoint Security Monitor",
+        "badge": "100% Local ML",
+        "desc": "100% on-device neural inference inspecting system calls & process anomalies across Android, Windows & Linux.",
+        "tech": "Kotlin · On-Device ML",
+        "color": RUST,
+        "url": "https://github.com/NandiVardhan2007/Tokito",
+    },
+]
+
+# Keep VISION available for standalone reference
+EXTRA_PROJECTS = [
+    {
+        "id": "VISION",
+        "repo": "VISION",
+        "title": "VISION",
+        "tagline": "Multimodal Desktop Workspace",
+        "badge": "Voice + CLI",
+        "desc": "Cross-platform multimodal workspace with unified voice, web dashboard, and terminal interfaces.",
+        "tech": "Python · Multimodal AI",
+        "color": INK,
+        "url": "https://github.com/NandiVardhan2007/VISION",
+    }
 ]
 
 
-def repo_card(i, name, desc, lang, color, info):
+def repo_card(i, proj, info):
+    pos = i % 2
     delay = 4.6 + i * 0.12
+    pad = 24
+    name = proj["title"]
+    desc = proj["desc"]
+    tagline = proj["tagline"]
+    badge = proj["badge"]
+    color = proj["color"]
+    tech = proj["tech"]
+
     stars = info.get("stars", 0)
     forks = info.get("forks", 0)
-    lang = info.get("language") or lang
-    fy = REPO_H - 24
-    mx = 24
-    meta_parts = [f'<text x="{mx}" y="{fy}" font-family="{MONO}" font-size="11.5" fill="{MUTED}">{escape(lang)}</text>']
-    mx += len(lang) * 7.1 + 14
+
+    meta_stats = []
+    tech_w = len(tech) * 7.1
     if stars:
-        meta_parts.append(f'<text x="{mx}" y="{fy}" font-family="{MONO}" font-size="11.5" fill="{MUTED}">·</text>')
-        mx += 14
-        meta_parts.append(icon_star(mx, fy - 10, 11, LABEL))
-        s_txt = str(stars)
-        meta_parts.append(f'<text x="{mx + 15}" y="{fy}" font-family="{MONO}" font-size="11.5" fill="{MUTED}">{s_txt}</text>')
-        mx += 15 + len(s_txt) * 7.1 + 14
+        meta_stats.append(f'{icon_star(pad + tech_w + 14, REPO_H - 32, 11, LABEL)}<text x="{pad + tech_w + 29}" y="{REPO_H - 22}" font-family="{MONO}" font-size="11.5" fill="{MUTED}">{stars}</text>')
     if forks:
-        f_txt = f"·  {forks} fork{'s' if forks != 1 else ''}"
-        meta_parts.append(f'<text x="{mx}" y="{fy}" font-family="{MONO}" font-size="11.5" fill="{MUTED}">{f_txt}</text>')
-    if not stars and not forks:
-        meta_parts.append(f'<text x="{mx}" y="{fy}" font-family="{MONO}" font-size="11.5" fill="{MUTED}">·  live</text>')
+        fork_offset = pad + tech_w + (46 if stars else 14)
+        meta_stats.append(f'<text x="{fork_offset}" y="{REPO_H - 22}" font-family="{MONO}" font-size="11.5" fill="{MUTED}">· {forks} fork{"s" if forks != 1 else ""}</text>')
+
+    badge_w = len(badge) * 7.2 + 16
+    badge_x = REPO_W - pad - badge_w - 18
+
     body = f"""
 <rect x="0.5" y="0.5" width="{REPO_W - 1}" height="{REPO_H - 1}" rx="13.5" fill="{CREAM}" stroke="{HAIR}"/>
 <g class="r" {d(delay)}>
-  <rect x="24" y="30" width="8" height="8" rx="2" fill="{color}"/>
-  <text x="40" y="39" font-family="{SANS}" font-weight="600" font-size="18" fill="{INK}">{escape(name)}</text>
-  {text_lines(24, 72, wrap(desc, 34), 21, f'font-family="{SANS}" font-size="13.5" fill="{INK_SOFT}"')}
-  {''.join(meta_parts)}
+  <rect x="{pad}" y="28" width="8" height="8" rx="2" fill="{color}"/>
+  <text x="{pad + 16}" y="36" font-family="{SANS}" font-weight="600" font-size="17" fill="{INK}">{escape(name)}</text>
+  <rect x="{badge_x:.1f}" y="22" width="{badge_w:.1f}" height="20" rx="10" fill="{CREAM_SUNK}"/>
+  <text x="{badge_x + badge_w / 2:.1f}" y="36" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="{LABEL}">{escape(badge)}</text>
+  {icon_ne(REPO_W - pad - 8, 26, 10, color)}
+  <text x="{pad}" y="64" font-family="{SERIF}" font-style="italic" font-size="15" fill="{INK_SOFT}">{escape(tagline)}</text>
+  {text_lines(pad, 92, wrap(desc, 44), 20, f'font-family="{SANS}" font-size="13" fill="{INK_SOFT}"')}
+  <text x="{pad}" y="{REPO_H - 22}" font-family="{MONO}" font-size="11.5" fill="{MUTED}">{escape(tech)}</text>
+  {''.join(meta_stats)}
 </g>
 """
     write(
@@ -449,10 +500,10 @@ def repo_card(i, name, desc, lang, color, info):
             REPO_W,
             REPO_H,
             body,
-            ["sans", "sans-b", "mono"],
-            f"{name}: {desc}",
-            left=4 * i,
-            right=8 - 4 * i,
+            ["serif", "serif-i", "sans", "sans-b", "mono"],
+            f"{name}: {tagline}. {desc}",
+            left=6 * pos,
+            right=6 - 6 * pos,
         ),
     )
 
@@ -543,7 +594,7 @@ def coding_profiles(stats):
     )
     stars = cc.get("stars", 0)
     div = cc.get("division", "")
-    cc_badge = f'{stars}★ · {div}' if stars and div else (f"{stars}★" if stars else div or "Rated")
+    cc_badge = f'{stars}-Star · {div}' if stars and div else (f"{stars}-Star" if stars else div or "Rated")
     stat_card(
         "codechef",
         "CODECHEF",
@@ -567,7 +618,7 @@ def coding_profiles(stats):
     norm = {"Sql": "SQL"}
     for idx, b in enumerate(badges):
         b_name = norm.get(b["name"], b["name"])
-        txt = f'{b_name} {b["stars"]}★' if b.get("stars") else f'{b_name} ({b.get("solved", 0)})'
+        txt = f'{b_name} ({b["stars"]}-Star)' if b.get("stars") else f'{b_name} ({b.get("solved", 0)})'
         pw = max(len(txt) * 7.4 + 22, 76)
         bg, fg = pill_colors[idx % len(pill_colors)]
         pills.append(
@@ -583,7 +634,7 @@ def coding_profiles(stats):
         LABEL,
         str(hr.get("total_solved", 0)),
         "solved",
-        f'{hr.get("top_stars", 0)}★ peak',
+        f'{hr.get("top_stars", 0)}-Star peak',
         "".join(pills),
         hr_footer,
         5.34,
@@ -694,11 +745,13 @@ def fetch_github_meta():
         if u.ok:
             repo_count = u.json().get("public_repos", repo_count)
 
-        for name, *_ in REPOS:
-            r = requests.get(f"https://api.github.com/repos/{USERNAME}/{name}", headers=headers, timeout=10)
+        for proj in PROJECTS + EXTRA_PROJECTS:
+            r_name = proj.get("repo", proj["title"])
+            p_id = proj["id"]
+            r = requests.get(f"https://api.github.com/repos/{USERNAME}/{r_name}", headers=headers, timeout=10)
             if r.ok:
                 j = r.json()
-                repo_info[name] = {
+                repo_info[p_id] = {
                     "stars": j.get("stargazers_count", 0),
                     "forks": j.get("forks_count", 0),
                     "language": j.get("language"),
@@ -750,8 +803,10 @@ if __name__ == "__main__":
         2,
     )
     activity(data)
-    for i, (name, desc, lang, color) in enumerate(REPOS):
-        repo_card(i, name, desc, lang, color, repo_info.get(name, {}))
+    for i, proj in enumerate(PROJECTS):
+        repo_card(i, proj, repo_info.get(proj["id"], {}))
+    for i, proj in enumerate(EXTRA_PROJECTS):
+        repo_card(len(PROJECTS) + i, proj, repo_info.get(proj["id"], {}))
     section_title("What I'm", "building", "dark", slug="coding", delay=4.4)
     section_title("What I'm", "building", "light", slug="coding", delay=4.4)
     if os.path.exists(CODING_DATA):

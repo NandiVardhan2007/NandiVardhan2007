@@ -25,11 +25,11 @@
 <p align="center">
   <img src="./assets/stickers/detective.png" height="72" alt="Detective Sprite" />
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./assets/stickers/clawd-debug.gif" height="46" alt="Clawd Debugging" />
+  <img src="./assets/stickers/clawd-thinking.gif" height="46" alt="AI Reasoning" />
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./assets/stickers/clawd-security.gif" height="46" alt="Clawd Security" />
+  <img src="./assets/stickers/clawd-tools.gif" height="46" alt="AI Tool Calling" />
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./assets/stickers/clawd-coffee.gif" height="46" alt="Clawd Coffee Break" />
+  <img src="./assets/stickers/clawd-security.gif" height="46" alt="On-Device Security" />
 </p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./cards/title-profiles-dark.svg" /><img src="./cards/title-profiles-light.svg" width="100%" alt="Coding profiles" /></picture><br>
@@ -37,13 +37,13 @@
 <a href="https://www.hackerrank.com/profile/nandu_2007"><img src="./cards/stats-hackerrank.svg" width="50%" alt="HackerRank badges" /></a><a href="https://www.geeksforgeeks.org/profile/nandu07"><img src="./cards/stats-gfg.svg" width="50%" alt="GeeksforGeeks statistics" /></a>
 
 <p align="center">
-  <img src="./assets/stickers/cat.png" height="60" alt="Cute Cat" />
+  <img src="./assets/stickers/claude.svg" height="38" alt="Claude AI" />
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./assets/stickers/astronaut.png" height="60" alt="Astronaut" />
+  <img src="./assets/stickers/clawd-agent.gif" height="46" alt="AI Agent" />
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./assets/stickers/clawd-celebrate.gif" height="46" alt="Clawd Celebrate" />
+  <img src="./assets/stickers/clawd-debug.gif" height="46" alt="AI Debugging" />
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./assets/stickers/cat-peace.png" height="65" alt="Peace Cat" />
+  <img src="./assets/stickers/clawd-celebrate.gif" height="46" alt="Shipping AI Systems" />
 </p>
 </div>
 

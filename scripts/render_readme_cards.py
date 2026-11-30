@@ -236,8 +236,8 @@ def hero():
     {text_lines(48, 336, ["Low-latency Rust & C++ audio pipelines,", "native Android systems, and local AI tools."], 26, f'font-family="{SANS}" font-size="17" fill="{CREAM_SOFT}" fill-opacity=".88"')}
   </g>
   <g class="f" {d(0.8)}>
-    <text x="48" y="396" font-family="{MONO}" font-size="12.5" fill="{PEACH}">github.com/NandiVardhan2007</text>
-    {icon_ne(256, 386, 10, ORANGE_HOT)}
+    <text x="48" y="396" font-family="{MONO}" font-size="12.5" fill="{PEACH}">nandu-portfolio.onrender.com</text>
+    {icon_ne(268, 386, 10, ORANGE_HOT)}
   </g>
   <g transform="translate(502 82) scale({s}) translate(-20 -37)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
     {''.join(portrait)}

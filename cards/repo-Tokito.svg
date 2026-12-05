@@ -39,6 +39,6 @@
   <text x="24" y="64" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="15" fill="#5b483d">On-Device Endpoint Security Monitor</text>
   <text x="24" y="92" font-family="'Google Sans Flex', system-ui, -apple-system, sans-serif" font-size="13" fill="#5b483d">100% on-device neural inference inspecting</text><text x="24" y="112" font-family="'Google Sans Flex', system-ui, -apple-system, sans-serif" font-size="13" fill="#5b483d">system calls &amp; process anomalies across</text><text x="24" y="132" font-family="'Google Sans Flex', system-ui, -apple-system, sans-serif" font-size="13" fill="#5b483d">Android, Windows &amp; Linux.</text>
   <text x="24" y="164" font-family="'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#7c675a">Kotlin · On-Device ML</text>
-  
+  <text x="187.1" y="164" font-family="'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#7c675a">· 1 fork</text>
 </g>
 </g></svg>

@@ -1,9 +1,9 @@
 {
   "username": "NandiVardhan2007",
-  "generated_at": "2026-12-12T22:17:31Z",
+  "generated_at": "2026-12-13T21:44:15Z",
   "range": {
-    "start": "2025-12-07",
-    "end": "2026-12-12"
+    "start": "2025-12-14",
+    "end": "2026-12-13"
   },
   "total_contributions": 754,
   "active_days": 78,
@@ -77,41 +77,6 @@
     }
   ],
   "days": [
-    {
-      "date": "2025-12-07",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-08",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-09",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-10",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-11",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-12",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-13",
-      "count": 0,
-      "level": 0
-    },
     {
       "date": "2025-12-14",
       "count": 0,
@@ -1931,6 +1896,11 @@
       "date": "2026-12-12",
       "count": 1,
       "level": 1
+    },
+    {
+      "date": "2026-12-13",
+      "count": 0,
+      "level": 0
     }
   ]
 }

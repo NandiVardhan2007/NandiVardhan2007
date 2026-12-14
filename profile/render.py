@@ -1301,6 +1301,145 @@ def render_languages(gh: dict[str, Any]) -> str:
 
 
 # ---------------------------------------------------------------------------
+# Card 4c: Activity Terrain — 3D Isometric Column Terrain (1280 x 440)
+# ---------------------------------------------------------------------------
+def _shade_hex(hex_str: str, factor: float) -> str:
+    h = hex_str.lstrip("#")
+    r = min(255, max(0, int(int(h[0:2], 16) * factor)))
+    g = min(255, max(0, int(int(h[2:4], 16) * factor)))
+    b = min(255, max(0, int(int(h[4:6], 16) * factor)))
+    return f"#{r:02X}{g:02X}{b:02X}"
+
+
+def render_terrain(gh: dict[str, Any]) -> str:
+    w, h = FULL_W, 440
+    tr = CharTracker()
+    title = tr.add("mono400", "ACTIVITY TERRAIN // 26 WEEKS 3D")
+
+    days182 = gh["days"][-182:]
+    if not days182:
+        days182 = [{"date": dt.date.today().isoformat(), "count": 0, "level": 0}] * 182
+
+    total_26w = sum(d["count"] for d in days182)
+    weeks = max(1, (len(days182) + 6) // 7)
+    readout = tr.add("sans700", f"{total_26w:,} contributions in the last {weeks} weeks")
+    pill_flat = tr.add("mono400", "Flat")
+    pill_terr = tr.add("mono400", "Terrain")
+
+    max_c = max(1, max(d["count"] for d in days182))
+    yaw = math.radians(18.0)
+    pitch = math.radians(56.0)
+    cos_y, sin_y = math.cos(yaw), math.sin(yaw)
+    cos_p, sin_p = math.cos(pitch), math.sin(pitch)
+
+    scale = 34.0
+    cx0, cy0 = w * 0.50, 266.0
+    half = 0.40  # leaves 0.20 gap between columns
+    max_h_units = 3.6
+
+    def proj(gx: float, gy: float, gz: float = 0.0) -> tuple[float, float, float]:
+        rx = gx * cos_y - gy * sin_y
+        ry = gx * sin_y + gy * cos_y
+        sx = cx0 + rx * scale
+        sy = cy0 + ry * cos_p * scale - gz * sin_p * scale
+        return sx, sy, ry
+
+    # Build cells centered around (cols/2, 3)
+    cols_count = (len(days182) + 6) // 7
+    cells = []
+    for i, d in enumerate(days182):
+        col = i // 7
+        row = i % 7
+        gx = col - (cols_count - 1) / 2.0
+        gy = row - 3.0
+        norm = d["count"] / max_c
+        hz = 0.08 + (norm ** 0.85) * max_h_units
+        lvl = 0 if d["count"] == 0 else min(5, 1 + int(norm * 4.99))
+        _, _, depth_ry = proj(gx, gy, 0.0)
+        cells.append((depth_ry, col, row, gx, gy, hz, HEAT[lvl]))
+
+    # Painter's algorithm: back-to-front by rotated Y
+    cells.sort(key=lambda c: c[0])
+
+    cols_svg = []
+    for _, col, row, gx, gy, hz, base_col in cells:
+        # 4 corners of cell footprint
+        b0 = proj(gx - half, gy - half, 0.0)
+        b1 = proj(gx + half, gy - half, 0.0)
+        b2 = proj(gx + half, gy + half, 0.0)
+        b3 = proj(gx - half, gy + half, 0.0)
+
+        t0 = proj(gx - half, gy - half, hz)
+        t1 = proj(gx + half, gy - half, hz)
+        t2 = proj(gx + half, gy + half, hz)
+        t3 = proj(gx - half, gy + half, hz)
+
+        top_col = base_col
+        front_col = _shade_hex(base_col, 0.72)
+        side_col = _shade_hex(base_col, 0.50)
+
+        # Front face (gy + half: b3->b2->t2->t3) & Right/Left visible face (gx - half for +18deg yaw: b0->b3->t3->t0)
+        top_pts = f"{t0[0]:.1f},{t0[1]:.1f} {t1[0]:.1f},{t1[1]:.1f} {t2[0]:.1f},{t2[1]:.1f} {t3[0]:.1f},{t3[1]:.1f}"
+        f_pts = f"{b3[0]:.1f},{b3[1]:.1f} {b2[0]:.1f},{b2[1]:.1f} {t2[0]:.1f},{t2[1]:.1f} {t3[0]:.1f},{t3[1]:.1f}"
+        s_pts = f"{b0[0]:.1f},{b0[1]:.1f} {b3[0]:.1f},{b3[1]:.1f} {t3[0]:.1f},{t3[1]:.1f} {t0[0]:.1f},{t0[1]:.1f}"
+
+        poly_grp = (
+            f'<polygon points="{s_pts}" fill="{side_col}"/>'
+            f'<polygon points="{f_pts}" fill="{front_col}"/>'
+            f'<polygon points="{top_pts}" fill="{top_col}" stroke="{BG_CARD}" stroke-opacity="0.35" stroke-width="0.6"/>'
+        )
+        if not STATIC:
+            delay = (col * 0.032) + (row * 0.018)
+            dy_rise = max(6.0, (b2[1] - t2[1]))
+            cols_svg.append(
+                f'<g class="ter-col" style="--dy:{dy_rise:.1f}px;animation-delay:{delay:.2f}s">{poly_grp}</g>'
+            )
+        else:
+            cols_svg.append(poly_grp)
+
+    # Row labels (Mon, Wed, Fri) on the left edge
+    row_labels = []
+    for r_idx, lbl in [(0, "Mon"), (2, "Wed"), (4, "Fri")]:
+        tr.add("mono400", lbl)
+        lx, ly, _ = proj(-(cols_count - 1) / 2.0 - 1.35, r_idx - 3.0, 0.0)
+        row_labels.append(
+            f'<text x="{lx:.1f}" y="{ly + 4:.1f}" text-anchor="end" font-family="{FONT_MONO}" font-size="11" fill="{MUTED}">{esc(lbl)}</text>'
+        )
+
+    # Legend at bottom right
+    less_txt = tr.add("mono400", "Less")
+    more_txt = tr.add("mono400", "More")
+    leg_x, leg_y = w - 224, h - 24
+    leg_boxes = "".join(
+        f'<rect x="{leg_x + 36 + i * 20}" y="{leg_y - 11}" width="14" height="14" rx="3" fill="{c}"/>'
+        for i, c in enumerate(HEAT[:5])
+    )
+
+    css = """
+    .ter-col{animation:terRise .85s cubic-bezier(.22,1.35,.36,1) both}
+    @keyframes terRise{from{opacity:0;transform:translateY(var(--dy))}to{opacity:1;transform:none}}
+    """
+
+    body = f"""
+    <text x="34" y="38" font-family="{FONT_MONO}" font-size="13" fill="{MUTED}">{esc(title)}</text>
+    <text x="34" y="64" font-family="{FONT_SANS}" font-weight="700" font-size="18" fill="{TEXT}">{esc(readout)}</text>
+
+    <rect x="{w - 178}" y="26" width="144" height="30" rx="15" fill="{BG_ELEVATED}" stroke="{BORDER_SOFT}"/>
+    <text x="{w - 142}" y="45" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" fill="{MUTED}">{esc(pill_flat)}</text>
+    <rect x="{w - 108}" y="29" width="71" height="24" rx="12" fill="{TANGERINE}"/>
+    <text x="{w - 72.5:.1f}" y="45" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" fill="{DARK_TEXT}">{esc(pill_terr)}</text>
+
+    {''.join(row_labels)}
+    {''.join(cols_svg)}
+
+    <text x="{leg_x}" y="{leg_y}" font-family="{FONT_MONO}" font-size="11" fill="{MUTED}">{esc(less_txt)}</text>
+    {leg_boxes}
+    <text x="{leg_x + 142}" y="{leg_y}" font-family="{FONT_MONO}" font-size="11" fill="{MUTED}">{esc(more_txt)}</text>
+    """
+    return wrap_svg(w, h, body, tr, "GitHub Activity Terrain 3D", css=css)
+
+
+# ---------------------------------------------------------------------------
 # Card 5: Streak Card (1280 x 230)
 # ---------------------------------------------------------------------------
 def _compute_streaks(days: list[dict[str, Any]]) -> tuple[int, str, str, int, str, str]:
@@ -2046,6 +2185,7 @@ def main() -> None:
         "stack.svg": render_stack(),
         "stats.svg": render_stats(gh),
         "languages.svg": render_languages(gh),
+        "terrain.svg": render_terrain(gh),
         "streak.svg": render_streak(gh),
         "tetris.svg": render_tetris(gh),
         "activity.svg": render_activity(gh),

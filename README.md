@@ -8,6 +8,8 @@
 
 <img src="./profile/cards/stats.svg" width="49%" alt="GitHub Stats" /> <img src="./profile/cards/languages.svg" width="49%" alt="Most Used Languages" /><br><br>
 
+<img src="./profile/cards/terrain.svg" width="100%" alt="GitHub Activity Terrain 3D" /><br><br>
+
 <img src="./profile/cards/streak.svg" width="100%" alt="Contribution Streak" /><br><br>
 
 <img src="./profile/cards/tetris.svg" width="100%" alt="Contribution Tetris" /><br><br>

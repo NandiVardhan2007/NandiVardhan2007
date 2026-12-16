@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-16T02:23:31Z",
+  "generated_at": "2026-12-16T17:18:37Z",
   "leetcode": {
     "username": "Nandu_2007_",
     "solved": 271,
     "easy": 135,
     "medium": 103,
     "hard": 33,
-    "ranking": "#610,150",
+    "ranking": "#610,431",
     "acceptance": "81.9%",
     "streak": 28,
     "active_days": 106
@@ -16,9 +16,9 @@
     "rating": 1047,
     "stars": 1,
     "division": "Div 4",
-    "solved": 260,
-    "global_rank": "#128,309",
-    "country_rank": "#124,282"
+    "solved": 262,
+    "global_rank": "#126,977",
+    "country_rank": "#123,006"
   },
   "hackerrank": {
     "username": "nandu_2007",
@@ -57,6 +57,6 @@
     "username": "nandu07",
     "score": 50,
     "solved": 34,
-    "institute_rank": "#557"
+    "institute_rank": "#559"
   }
 }

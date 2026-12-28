@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-27T13:26:05Z",
+  "generated_at": "2026-12-28T16:47:10Z",
   "leetcode": {
     "username": "Nandu_2007_",
     "solved": 271,
     "easy": 135,
     "medium": 103,
     "hard": 33,
-    "ranking": "#613,525",
+    "ranking": "#613,767",
     "acceptance": "81.9%",
     "streak": 28,
     "active_days": 103
@@ -57,6 +57,6 @@
     "username": "nandu07",
     "score": 50,
     "solved": 34,
-    "institute_rank": "#562"
+    "institute_rank": "#563"
   }
 }
